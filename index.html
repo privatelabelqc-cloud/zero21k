@@ -76,7 +76,9 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .tdWk{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--acc);border-radius:6px;padding:4px 8px}
 .tdDur{display:flex;align-items:baseline;gap:8px;margin-top:6px}.tdDur b{font:800 96px/0.9 'Barlow Condensed',sans-serif;letter-spacing:-.02em}.tdDur span{font:600 26px 'Barlow Condensed',sans-serif;opacity:.85}
 .tdSeg .sbar{margin:14px 0 0;height:12px;border-radius:99px;overflow:hidden;gap:2px;font-size:0}.tdSeg .sbar span{background:rgba(255,255,255,.35);border:0}.tdSeg .sbar span.r{background:var(--acc)}
-.tdLeg{display:flex;gap:16px;margin-top:8px;font-size:13px;opacity:.85}.tdLeg>span{display:flex;align-items:center;gap:6px}.tdLeg i{width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,.45)}.tdLeg i.r{background:var(--acc)}
+.hbar{display:flex;gap:2px;height:12px;margin-top:14px;border-radius:99px;overflow:hidden}.hbar span{display:grid;place-items:center;min-width:0;background:rgba(255,255,255,.28)}.hbar span.r{background:var(--acc)}.hbar b{font:700 13px/1 'Barlow Condensed',sans-serif;color:#fff;white-space:nowrap}
+.daysel{margin:4px 0 14px}.daysel>span{display:block;font-weight:600;margin-bottom:8px}.daysel p{margin:8px 0 0}.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px}.seg button{min-width:48px;min-height:44px;border:0;border-radius:999px;background:none;font:700 20px 'Barlow Condensed',sans-serif;color:var(--ink)}.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+.tdLeg{display:flex;flex-wrap:wrap;column-gap:14px;row-gap:4px;margin-top:10px;font-size:13px;opacity:.92}.tdLeg>span{display:flex;align-items:center;gap:6px}.tdLeg i{width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,.45)}.tdLeg i.r{background:var(--acc)}
 .tdGo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:18px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:700 26px 'Barlow Condensed',sans-serif;letter-spacing:.08em;box-shadow:0 10px 24px -8px color-mix(in srgb,var(--acc) 80%,transparent)}
 .tdGo::before{content:'';width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
 .tdInfo{margin-top:14px;background:var(--card);border-radius:22px;padding:16px 18px;border-left:5px solid var(--acc)}
@@ -118,7 +120,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
         <div class="tdWk" id="tdWk"></div>
         <div class="tdDur"><b class="num" id="tdDur"></b><span>min</span></div>
         <div class="tdSeg" id="tdSeg"></div>
-        <div class="tdLeg"><span><i class="r"></i><span data-i="legRun"></span></span><span><i></i><span data-i="legWalk"></span></span></div>
+        <div class="tdLeg" id="tdLeg"></div>
         <button class="tdGo" id="tdGo"></button>
       </div>
     </div>
@@ -461,16 +463,16 @@ Object.assign(TX.fr,{m_allure:'Allure cible',o_pace:'Allure visée (min/km, ex. 
  target:(a,b)=>'Zone cible : '+a+' – '+b+' /km',ghostA:s=>'Ta course précédente : '+s+' d’avance',ghostB:s=>'Ta course précédente : '+s+' de retard',ghostMode:'Course contre moi-même',sharePos:'Partager ma position',posMsg:u=>'Je cours avec Zero21K. Ma position : '+u,posCopied:'Lien de position copié',
  elev:'Dénivelé +',chartT:'Allure et altitude',share:'Image à partager',ghostBtn:'Refaire contre cette course',segBtn:'Créer un segment',segFrom:'Début (km)',segTo:'Fin (km)',segName:'Nom du segment',segSave:'Enregistrer',segSaved:'Segment créé',segBad:'Choisis un début et une fin valides',segs:'Mes segments',segNone:'Aucun segment. Ouvre une course et crée un segment sur ta portion préférée pour comparer tes temps.',segOn:'Segments sur cette course',rank:(r,n)=>(r===1?'1er':r+'ᵉ')+' sur '+n,efforts:n=>n+' passage'+(n>1?'s':''),
  formT:'Forme et prédictions',pred:'Temps prévus selon tes courses récentes',fit:'Forme',fat:'Fatigue',fresh:'Fraîcheur',st_up:'Tu progresses bien.',st_tired:'Fatigue élevée : prévois une course facile ou du repos.',st_fresh:'Tu es frais : bon moment pour une séance difficile ou une course.',st_none:'Fais quelques courses pour voir ta forme.',formN:'Calculé avec la durée et l’intensité de tes courses (moyenne de 42 jours pour la forme, de 7 jours pour la fatigue).',
- pcT:'Mon plan personnalisé',pcD:'Comme un coach privé : un plan adapté à ton objectif, ta date de course et ton niveau, avec des allures cibles à chaque séance.',pcGoal:'Objectif',pcDate:'Date de la course',pcDays:'Séances par semaine',pc5:'Ton temps sur 5 km (min:s, facultatif)',pcMake:'Créer mon plan',pcRedo:'Refaire mon plan',pcOk:'Plan créé',pcName:g=>'Mon plan '+g,pcDesc:(w,p)=>w+' semaines · temps prévu le jour J : '+p,
+ pcT:'Mon plan personnalisé',pcD:'Comme un coach privé : un plan adapté à ton objectif, ta date de course et ton niveau, avec des allures cibles à chaque séance.',pcGoal:'Objectif',pcDate:'Date de la course',pcDays:'Jours de course par semaine',pc5:'Ton temps sur 5 km (min:s, facultatif)',pcMake:'Créer mon plan',pcRedo:'Refaire mon plan',pcOk:'Plan créé',pcName:g=>'Mon plan '+g,pcDesc:(w,p)=>w+' semaines · temps prévu le jour J : '+p,
  n_tempo:m=>'Tempo '+m+' min',n_int:(n,x)=>'Intervalles '+n+' × '+x,s_tempo:'Tempo',s_int:'Intervalle',annualL:'Objectif annuel (km)',chYear:y=>'Objectif '+y,shareTxt:'Ma course avec Zero21K'});
 Object.assign(TX.en,{m_allure:'Target pace',o_pace:'Target pace (min/km, e.g. 6:00)',o_paceN:'The coach tells you to speed up or slow down to stay in your zone.',
  v_faster:'Speed up a little.',v_slower:'Slow down a little.',v_ghostA:s=>'You are '+s+' ahead of your previous run.',v_ghostB:s=>'You are '+s+' behind your previous run.',
  target:(a,b)=>'Target zone: '+a+' – '+b+' /km',ghostA:s=>'Previous run: '+s+' ahead',ghostB:s=>'Previous run: '+s+' behind',ghostMode:'Race against myself',sharePos:'Share my location',posMsg:u=>'I’m running with Zero21K. My location: '+u,posCopied:'Location link copied',
  elev:'Elevation gain',chartT:'Pace and elevation',share:'Shareable image',ghostBtn:'Race against this run',segBtn:'Create a segment',segFrom:'Start (km)',segTo:'End (km)',segName:'Segment name',segSave:'Save',segSaved:'Segment created',segBad:'Pick a valid start and end',segs:'My segments',segNone:'No segments yet. Open a run and create a segment on your favourite stretch to compare your times.',segOn:'Segments on this run',rank:(r,n)=>'#'+r+' of '+n,efforts:n=>n+' effort'+(n===1?'':'s'),
  formT:'Fitness and predictions',pred:'Predicted times from your recent runs',fit:'Fitness',fat:'Fatigue',fresh:'Form',st_up:'You’re building well.',st_tired:'High fatigue: plan an easy run or a rest day.',st_fresh:'You’re fresh: a good time for a hard workout or a race.',st_none:'Log a few runs to see your fitness.',formN:'Based on the duration and intensity of your runs (42-day average for fitness, 7-day for fatigue).',
- pcT:'My personal plan',pcD:'Like a private coach: a plan built around your goal, race date and level, with target paces for every workout.',pcGoal:'Goal',pcDate:'Race date',pcDays:'Workouts per week',pc5:'Your 5 km time (min:s, optional)',pcMake:'Create my plan',pcRedo:'Rebuild my plan',pcOk:'Plan created',pcName:g=>'My '+g+' plan',pcDesc:(w,p)=>w+' weeks · predicted race time: '+p,
+ pcT:'My personal plan',pcD:'Like a private coach: a plan built around your goal, race date and level, with target paces for every workout.',pcGoal:'Goal',pcDate:'Race date',pcDays:'Running days per week',pc5:'Your 5 km time (min:s, optional)',pcMake:'Create my plan',pcRedo:'Rebuild my plan',pcOk:'Plan created',pcName:g=>'My '+g+' plan',pcDesc:(w,p)=>w+' weeks · predicted race time: '+p,
  n_tempo:m=>'Tempo '+m+' min',n_int:(n,x)=>'Intervals '+n+' × '+x,s_tempo:'Tempo',s_int:'Interval',annualL:'Yearly goal (km)',chYear:y=>y+' goal',shareTxt:'My run with Zero21K'});
-Object.assign(TX.fr,{wkS:n=>'SEMAINE '+n,legRun:'Course',legWalk:'Marche',trailT:'Ton parcours',trailN:(d,n)=>d+' / '+n+' séances',goSes:'C’EST PARTI',okPct:p=>'Réussi à '+p+' %',okBig:'RÉUSSI',okOn:d=>'Réussi le '+d,redo:'REFAIRE',tTime:'Temps',tDist:'Distance',tCal:'Calories',myInfo:'Mes informations',heightL:'Taille (cm)',calT:'Calories brûlées',calPer:'Par séance',calLast:'Dernière séance',calWeek:'Cette semaine',calMonth:'Ce mois-ci',calAll:'Au total',calNone:'Aucune séance pour l’instant.',calNote:'Estimation selon ton poids, la distance et la vitesse (la marche brûle moins que la course).',settingsT:'Réglages et sauvegarde',pickGoal:'Choisis ton objectif',g5:'5 km',g10:'10 km',g21:'21 km',gw:n=>n+' semaines',freeSub:'Sans plan : distance, temps, allure ou fractionné',seeAllPlan:'Voir tout le plan',myPlan:'Mon plan perso',myPhoto:'Mettre ma photo',photoOff:'Retirer ma photo',elapsedL:'Écoulé',remainL:'Restant',holdUnl:'MAINTENIR POUR DÉVERROUILLER',locked:'Écran verrouillé',freeRun:'Course libre',durL:m=>'Durée : '+m+' minutes',startBig:'DÉMARRER',tabWD:(w,d)=>'SEMAINE '+w+'<br>JOUR '+d,p5:'Débutant : 0 à 5 km',p5d:'9 semaines, 3 séances par semaine avec un jour de repos entre chacune. On alterne marche et course jusqu’à courir 30 minutes sans arrêt.',
+Object.assign(TX.fr,{wkS:n=>'SEMAINE '+n,perWk:(n,w)=>n+' séances par semaine : programme complété en '+w+' semaines.',daysQ:'Jours de course par semaine',daysTip:'Plus tu cours souvent, plus vite tu atteins ton objectif. Les séances restent dans le même ordre.',daysHi:'6 ou 7 jours : tu n’as presque plus de jours de repos. Si tu ressens une douleur ou une grosse fatigue, reviens à moins de jours.',daysOk:n=>'Programme ajusté à '+n+' jours par semaine',n_brisk:m=>'Marche rapide '+m+' min',briskTxt:m=>'Jour actif : '+m+' minutes de marche rapide, sans courir. Ça renforce ton endurance sans fatiguer tes jambes.',easyTxt:'Garde un rythme lent : tu dois pouvoir parler en courant.',legRun:'Course',legWalk:'Marche',sumWarm:'Échauffement',sumCool:'Retour au calme',sumBetween:'entre chaque',trailT:'Ton parcours',trailN:(d,n)=>d+' / '+n+' séances',goSes:'C’EST PARTI',okPct:p=>'Réussi à '+p+' %',okBig:'RÉUSSI',okOn:d=>'Réussi le '+d,redo:'REFAIRE',tTime:'Temps',tDist:'Distance',tCal:'Calories',myInfo:'Mes informations',heightL:'Taille (cm)',calT:'Calories brûlées',calPer:'Par séance',calLast:'Dernière séance',calWeek:'Cette semaine',calMonth:'Ce mois-ci',calAll:'Au total',calNone:'Aucune séance pour l’instant.',calNote:'Estimation selon ton poids, la distance et la vitesse (la marche brûle moins que la course).',settingsT:'Réglages et sauvegarde',pickGoal:'Choisis ton objectif',g5:'5 km',g10:'10 km',g21:'21 km',gw:n=>n+' semaines',freeSub:'Sans plan : distance, temps, allure ou fractionné',seeAllPlan:'Voir tout le plan',myPlan:'Mon plan perso',myPhoto:'Mettre ma photo',photoOff:'Retirer ma photo',elapsedL:'Écoulé',remainL:'Restant',holdUnl:'MAINTENIR POUR DÉVERROUILLER',locked:'Écran verrouillé',freeRun:'Course libre',durL:m=>'Durée : '+m+' minutes',startBig:'DÉMARRER',tabWD:(w,d)=>'SEMAINE '+w+'<br>JOUR '+d,p5:'Débutant : 0 à 5 km',p5d:'9 semaines. On alterne marche et course jusqu’à courir 30 minutes sans arrêt.',
  wd:(w,d)=>'Semaine '+w+' · Jour '+d,due:x=>'Prévu : '+x,startW:(w,d)=>'Commencer semaine '+w+', jour '+d,doneL:'Réussi',markDone:'Marquer comme réussi',startDate:'Date de début',restNote:'Après cette séance, profite de tes jours de repos : ils aident ton corps à récupérer.',lastNote:'C’est la dernière séance du programme. Félicitations d’avance!',n_mix:m=>m+' min de course au total',tot:x=>x+' au total',
  ct:['Bienvenue! On commence doucement : 5 minutes de marche rapide pour le réchauffement, puis on alterne 1 minute de course et 1 min 30 de marche, huit fois. Cours assez lentement pour pouvoir parler.',
  'Les blocs de course passent à 1 min 30, avec 2 minutes de marche entre chacun. Garde un rythme où tu respires confortablement.',
@@ -481,7 +483,7 @@ Object.assign(TX.fr,{wkS:n=>'SEMAINE '+n,legRun:'Course',legWalk:'Marche',trailT
  '25 minutes de course à chaque séance. Essaie d’aller un tout petit peu plus vite, en gardant une respiration confortable.',
  '28 minutes sans arrêt. La ligne d’arrivée approche!',
  'Dernière semaine : 30 minutes de course. Ensuite, passe au plan 5 à 10 km ou répète cette semaine autant que tu veux.']});
-Object.assign(TX.en,{wkS:n=>'WEEK '+n,legRun:'Run',legWalk:'Walk',trailT:'Your journey',trailN:(d,n)=>d+' / '+n+' workouts',goSes:'LET’S GO',okPct:p=>p+'% completed',okBig:'COMPLETED',okOn:d=>'Completed on '+d,redo:'DO IT AGAIN',tTime:'Time',tDist:'Distance',tCal:'Calories',myInfo:'My information',heightL:'Height (cm)',calT:'Calories burned',calPer:'Per workout',calLast:'Last workout',calWeek:'This week',calMonth:'This month',calAll:'All time',calNone:'No workouts yet.',calNote:'Estimate based on your weight, distance and speed (walking burns less than running).',settingsT:'Settings and backup',pickGoal:'Choose your goal',g5:'5 km',g10:'10 km',g21:'21 km',gw:n=>n+' weeks',freeSub:'No plan: distance, time, pace or intervals',seeAllPlan:'See the full plan',myPlan:'My custom plan',myPhoto:'Use my photo',photoOff:'Remove my photo',elapsedL:'Elapsed',remainL:'Remaining',holdUnl:'HOLD TO UNLOCK',locked:'Screen locked',freeRun:'Free run',durL:m=>'Duration: '+m+' minutes',startBig:'START',tabWD:(w,d)=>'WEEK '+w+'<br>DAY '+d,p5:'Beginner: 0 to 5 km',p5d:'9 weeks, 3 workouts a week with a rest day between each. Alternate walking and running until you can run 30 minutes non-stop.',
+Object.assign(TX.en,{wkS:n=>'WEEK '+n,perWk:(n,w)=>n+' workouts per week: program done in '+w+' weeks.',daysQ:'Running days per week',daysTip:'The more often you run, the sooner you reach your goal. Workouts stay in the same order.',daysHi:'6 or 7 days: you get almost no rest days. If you feel pain or heavy fatigue, go back to fewer days.',daysOk:n=>'Program adjusted to '+n+' days per week',n_brisk:m=>'Brisk walk '+m+' min',briskTxt:m=>'Active day: '+m+' minutes of brisk walking, no running. It builds endurance without tiring your legs.',easyTxt:'Keep it slow: you should be able to talk while running.',legRun:'Run',legWalk:'Walk',sumWarm:'Warm-up',sumCool:'Cool-down',sumBetween:'in between',trailT:'Your journey',trailN:(d,n)=>d+' / '+n+' workouts',goSes:'LET’S GO',okPct:p=>p+'% completed',okBig:'COMPLETED',okOn:d=>'Completed on '+d,redo:'DO IT AGAIN',tTime:'Time',tDist:'Distance',tCal:'Calories',myInfo:'My information',heightL:'Height (cm)',calT:'Calories burned',calPer:'Per workout',calLast:'Last workout',calWeek:'This week',calMonth:'This month',calAll:'All time',calNone:'No workouts yet.',calNote:'Estimate based on your weight, distance and speed (walking burns less than running).',settingsT:'Settings and backup',pickGoal:'Choose your goal',g5:'5 km',g10:'10 km',g21:'21 km',gw:n=>n+' weeks',freeSub:'No plan: distance, time, pace or intervals',seeAllPlan:'See the full plan',myPlan:'My custom plan',myPhoto:'Use my photo',photoOff:'Remove my photo',elapsedL:'Elapsed',remainL:'Remaining',holdUnl:'HOLD TO UNLOCK',locked:'Screen locked',freeRun:'Free run',durL:m=>'Duration: '+m+' minutes',startBig:'START',tabWD:(w,d)=>'WEEK '+w+'<br>DAY '+d,p5:'Beginner: 0 to 5 km',p5d:'9 weeks. Alternate walking and running until you can run 30 minutes non-stop.',
  wd:(w,d)=>'Week '+w+' · Day '+d,due:x=>'Target: '+x,startW:(w,d)=>'Start week '+w+', day '+d,doneL:'Completed',markDone:'Mark as completed',startDate:'Start date',restNote:'After this workout, enjoy your rest days: they help your body recover.',lastNote:'This is the final workout of the program. Congratulations in advance!',n_mix:m=>m+' min of running in total',tot:x=>x+' total',
  ct:['Welcome! We start gently: 5 minutes of brisk walking to warm up, then alternate 1 minute of running and 90 seconds of walking, eight times. Run slowly enough to hold a conversation.',
  'Running blocks grow to 90 seconds, with 2 minutes of walking in between. Keep a pace where your breathing stays comfortable.',
@@ -564,11 +566,27 @@ const W3=[['r',1.5],['w',1.5],['r',3],['w',3],['r',1.5],['w',1.5],['r',3]],W4=[[
 const C25=[[alt(8,1,1.5),alt(8,1,1.5),alt(8,1,1.5)],[alt(6,1.5,2),alt(6,1.5,2),alt(6,1.5,2)],[W3,W3,W3],[W4,W4,W4],
  [alt(3,5,3),[['r',8],['w',5],['r',8]],[['r',20]]],[[['r',5],['w',3],['r',8],['w',3],['r',5]],[['r',10],['w',3],['r',10]],[['r',22]]],
  [[['r',25]],[['r',25]],[['r',25]]],[[['r',28]],[['r',28]],[['r',28]]],[[['r',30]],[['r',30]],[['r',30]]]];
-const PLANS=[
+const BASE=[
  {id:'p5',coach:true,sem:C25.map(w=>w.map(sess))},
  {id:'p10',sem:[[easy(30),frac(6,120,120),longue(40)],[easy(30),frac(8,120,90),longue(45)],[easy(35),frac(5,180,120),longue(50)],[easy(35),frac(6,180,90),longue(55)],[easy(40),frac(4,300,120),longue(60)],[easy(30),frac(4,120,120),longue(65)]]},
  {id:'p21',sem:Array.from({length:10},(_,i)=>[easy(35+Math.min(i,5)*2),i%2?frac(5+Math.floor(i/3),180,90):frac(8,90,60),longue([55,60,70,75,85,90,100,110,80,130][i])])}
 ];
+const LAY={3:['c0','c1','c2'],4:['c0','e0','c1','c2'],5:['c0','e0','c1','e1','c2'],6:['c0','e0','c1','e1','r','c2'],7:['c0','e0','c1','e1','r','e2','c2']};
+const CLAY={3:['E','I','L'],4:['E','I','T','L'],5:['E','I','E2','T','L'],6:['E','I','E2','T','R','L'],7:['E','I','E2','T','R','E3','L']};
+const nDays=()=>Math.min(5,Math.max(3,prog.days||3));
+const mkWalk=m=>({extra:1,nom:()=>t('n_brisk',m),steps:[S('s_walk',m*60)]});
+function expand(b,n){const flat=[];b.sem.forEach((wk,wi)=>wk.forEach((x,si)=>flat.push({...x,ow:wi,ol:si===wk.length-1,olast:wi===b.sem.length-1})));
+ const sem=[];for(let i=0;i<flat.length;i+=n)sem.push(flat.slice(i,i+n));return{...b,perWk:n,sem}}
+function remapProg(id,lo,ln){const m={};lo.forEach((tg,i)=>{const j=ln.indexOf(tg);if(j>=0)m[i]=j});
+ prog[id]=(prog[id]||[]).map(k=>{const[w,s]=k.split('-').map(Number);return m[s]!=null?w+'-'+m[s]:null}).filter(Boolean);
+ runs.forEach(r=>{if(r.plan&&r.plan.id===id){const j=m[r.plan.s];if(j!=null)r.plan.s=j;else r.plan.s=-1}})}
+function regroup(id,o,n){const cv=(w,s)=>{const f=w*o+s;return[Math.floor(f/n),f%n]};
+ prog[id]=(prog[id]||[]).map(k=>{const[w,s]=k.split('-').map(Number);const[a,b]=cv(w,s);return a+'-'+b});
+ runs.forEach(r=>{if(r.plan&&r.plan.id===id&&r.plan.s>=0){const[a,b]=cv(r.plan.w,r.plan.s);r.plan.w=a;r.plan.s=b}})}
+function fixDays(){if(prog.days>5){['p5','p10','p21'].forEach(id=>regroup(id,prog.days,5));prog.days=5;saveAll()}}
+function setDays(n){const p=todayPlan();if(p.id==='pc'&&prog.custom){const o=prog.custom.n||3;if(o===n)return;remapProg('pc',CLAY[o],CLAY[n]);prog.custom.n=n}
+ else{const o=nDays();if(o===n)return;['p5','p10','p21'].forEach(id=>regroup(id,o,n));prog.days=n}
+ saveAll();tdSel=null;renderPlans();renderToday();toast(t('daysOk',n))}
 const pKey=(w,s)=>w+'-'+s;
 const isDone=(id,w,s)=>(prog[id]||[]).includes(pKey(w,s)),sesRuns=(id,w,s)=>runs.filter(r=>r.plan&&r.plan.id===id&&r.plan.w===w&&r.plan.s===s),sesPct=(id,w,s)=>{const a=sesRuns(id,w,s).filter(r=>r.plan.pct!=null);return a.length?Math.max(...a.map(r=>r.plan.pct)):null},okTxt=p=>p==null?t('doneL'):t('okPct',p),okCls=p=>p==null||p>=100?'ok':'part';
 const total=p=>p.sem.reduce((a,w)=>a+w.length,0);
@@ -586,7 +604,7 @@ const mkEasy=(m,tp)=>({nom:()=>t('n_easy',m),steps:[S('s_wuj',300),S2('s_easy',M
 const mkLong=(m,tp)=>({nom:()=>t('n_long',m),steps:[S('s_wuj',300),S2('s_comf',Math.max(5,m-10)*60,tp),S('s_cd',300)]});
 const mkTempo=(m,tp)=>({nom:()=>t('n_tempo',m),steps:[S('s_wuj',600),S2('s_tempo',m*60,tp),S('s_cd',300)]});
 function mkInt(n,x,tp){const a=[S('s_wuj',600)];for(let i=0;i<n;i++){a.push(S2('s_int',x,tp));if(i<n-1)a.push(S('s_rec',90))}a.push(S('s_cd',300));return{nom:()=>t('n_int',n,lbl(x)),steps:a}}
-function customPlan(){const c=prog.custom;if(!c)return null;
+function customPlan(){const c=prog.custom;if(!c)return null;if(c.n>5)c.n=5;
  const goal=c.goal,T5=c.t5||predT(5000)||(goal>=21000?1800:goal>=10000?1950:2100),p5=T5/5;
  const P={easy:p5*1.3,long:p5*1.25,tempo:p5*1.08,int:p5*0.97};
  const race=new Date(c.date+'T12:00').getTime(),weeks=Math.max(4,Math.min(20,Math.ceil((race-c.created)/(7*864e5))));
@@ -595,10 +613,13 @@ function customPlan(){const c=prog.custom;if(!c)return null;
   const L=Math.max(20,Math.round((base+(peak-base)*ramp)*f/5)*5),E=Math.max(20,Math.round((25+10*ramp)*f/5)*5);
   const ses=[mkEasy(E,z(P.easy)),mkInt(Math.max(3,Math.round((4+4*ramp)*f)),w%2?180:120,z(P.int,8)),mkLong(L,z(P.long))];
   if(c.n>=4)ses.splice(2,0,mkTempo(Math.max(8,Math.round((10+15*ramp)*f)),z(P.tempo,8)));
+  if(c.n>=5)ses.splice(2,0,mkEasy(Math.max(20,E-5),z(P.easy)));
+  if(c.n>=6)ses.splice(ses.length-1,0,mkEasy(20,z(P.easy*1.05)));
+  if(c.n>=7)ses.splice(ses.length-1,0,mkEasy(Math.max(20,E-5),z(P.easy)));
   sem.push(ses)}
  const gT=T5*Math.pow(goal/5000,1.06),gl=goal>=21000?(prof.lang==='en'?'21.1 km':'21,1 km'):goal>=10000?'10 km':'5 km';
  return{id:'pc',title:()=>t('pcName',gl),desc:()=>t('pcDesc',weeks,fmtT(gT)),sem}}
-const allPlans=()=>{const c=customPlan();return c?[c].concat(PLANS):PLANS};
+const allPlans=()=>{if(prog.days>5)fixDays();const c=customPlan(),bp=BASE.map(x=>expand(x,nDays()));return c?[c].concat(bp):bp};
 function ghostTime(d){const g=R.ghost;if(!g||!g.length||d>g[g.length-1][3])return null;let i=0;while(i<g.length&&g[i][3]<d)i++;if(i===0)return g[0][2];const a=g[i-1],b=g[i];const f=(d-a[3])/Math.max(1,b[3]-a[3]);return a[2]+f*(b[2]-a[2])}
 function liveExtras(){
  if(!R.steps)R.tp=R.baseTp||null;
@@ -656,11 +677,11 @@ function renderForm(){const box=$('#formCard');if(!box)return;
 function planForm(){const c=prog.custom,d=new Date();d.setDate(d.getDate()+70);const def=c?c.date:dayKey(d.getTime());
  return`<form class="card plan" id="fPlan" style="border:2px solid var(--acc)"><h3>${t('pcT')}</h3><p class="mute small" style="margin:6px 0 4px">${t('pcD')}</p>
  <div class="grid2"><div><label for="pcG">${t('pcGoal')}</label><select id="pcG"><option value="5000"${c&&c.goal===5000?" selected":""}>5 km</option><option value="10000"${c&&c.goal===10000?" selected":""}>10 km</option><option value="21097"${c&&c.goal===21097?" selected":""}>${prof.lang==='en'?'21.1':'21,1'} km</option></select></div>
- <div><label for="pcN">${t('pcDays')}</label><select id="pcN"><option value="3">3</option><option value="4"${c&&c.n===4?" selected":""}>4</option></select></div></div>
+ <div><label for="pcN">${t('pcDays')}</label><select id="pcN">${[3,4,5].map(n=>`<option value="${n}"${(c?c.n:3)===n?' selected':''}>${n}</option>`).join('')}</select></div></div>
  <div class="grid2"><div><label for="pcDt">${t('pcDate')}</label><input id="pcDt" type="date" value="${def}" required></div><div><label for="pc5">${t('pc5')}</label><input id="pc5" placeholder="30:00" inputmode="numeric" value="${c&&c.t5?fmtT(c.t5):''}"></div></div>
  <button class="btn-acc" type="submit" style="margin-top:14px">${c?t('pcRedo'):t('pcMake')}</button></form>`}
 document.addEventListener('submit',e=>{if(e.target.id!=='fPlan')return;e.preventDefault();const v=$('#pc5').value.trim(),m=v.match(/^(\d+):(\d{1,2})$/);
- prog.custom={goal:+$('#pcG').value,n:+$('#pcN').value,date:$('#pcDt').value,t5:m?+m[1]*60+ +m[2]:null,created:Date.now()};prog.pc=[];prog.sel='pc';saveAll();renderPlans.scroll=true;renderPlans();toast(t('pcOk'))});
+ prog.custom={goal:+$('#pcG').value,n:+$('#pcN').value,date:$('#pcDt').value,t5:m?+m[1]*60+ +m[2]:null,created:Date.now()};prog.pc=[];prog.sel='pc';saveAll();renderPlans.scroll=true;renderPlans();tdSel=null;renderToday();toast(t('pcOk'))});
 
 /* ---------- Modes ---------- */
 let mode='libre',opt={dist:5,temps:30,reps:6,fast:60,slow:90,pace:'6:00'};
@@ -822,16 +843,28 @@ $('#qVoix').addEventListener('change',e=>{prof.voix=e.target.checked;saveAll()})
 $('#qAuto').addEventListener('change',e=>{prof.auto=e.target.checked;saveAll()});
 
 function planStart(p){prog.start=prog.start||{};if(!prog.start[p.id]){const d=new Date();d.setHours(12,0,0,0);prog.start[p.id]=d.getTime();saveAll()}return prog.start[p.id]}
-const dueDate=(p,w,d)=>{const x=new Date(planStart(p));x.setDate(x.getDate()+w*7+[0,2,4,5][d]);return x};
+const OFS={3:[0,2,4],4:[0,1,3,5],5:[0,1,2,4,5],6:[0,1,2,3,4,5],7:[0,1,2,3,4,5,6]};
+const dueDate=(p,w,d)=>{const n=p.perWk||p.sem[w].length,x=new Date(planStart(p));x.setDate(x.getDate()+w*7+((OFS[n]||OFS[7])[d]??d));return x};
+const sdur=x=>{const m=Math.floor(x/60),r=Math.round(x%60);return m?(r?m+' min '+String(r).padStart(2,'0'):m+' min'):r+' s'},sshort=x=>{const m=Math.floor(x/60),r=Math.round(x%60);return m?(r?m+':'+String(r).padStart(2,'0'):m+'′'):r+'″'};
+function homeBar(ses){return`<div class="hbar">${ses.steps.map(x=>`<span class="${WALKY.includes(x.k)?'':'r'}" style="flex:${x.s}"></span>`).join('')}</div>`}
+function sesSum(ses){const st=ses.steps,out=[];let i=0;const W=k=>WALKY.includes(k),nm=x=>(W(x.k)?t('legWalk'):t('legRun')).toLowerCase();
+ if(st[0]&&WARM.includes(st[0].k)){out.push(`<span><i></i>${t('sumWarm')} ${sdur(st[0].s)}</span>`);i=1}
+ let end=st.length;const cool=st[end-1]&&COOL.includes(st[end-1].k)?st[end-1]:null;if(cool)end--;
+ while(i<end){const a=st[i],b=st[i+1];let n=1;if(b&&i+1<end){while(i+2*n+1<end+1&&st[i+2*n]&&st[i+2*n+1]&&i+2*n+1<end&&st[i+2*n].k===a.k&&st[i+2*n].s===a.s&&st[i+2*n+1].k===b.k&&st[i+2*n+1].s===b.s)n++}
+  if(b&&i+1<end&&n>1){out.push(`<span><i class="${W(a.k)?'':'r'}"></i>${n} × ${sdur(a.s)} ${nm(a)} + ${sdur(b.s)} ${nm(b)}</span>`);i+=2*n;
+   if(i<end&&st[i].k===a.k&&st[i].s===a.s){out[out.length-1]=`<span><i class="${W(a.k)?'':'r'}"></i>${n+1} × ${sdur(a.s)} ${nm(a)}, ${sdur(b.s)} ${nm(b)} ${t('sumBetween')}</span>`;i++}}
+  else{out.push(`<span><i class="${W(a.k)?'':'r'}"></i>${sdur(a.s)} ${nm(a)}</span>`);i++}}
+ if(cool)out.push(`<span><i></i>${t('sumCool')} ${sdur(cool.s)}</span>`);return out.join('')}
 function segBar(ses){const tot=ses.steps.reduce((a,x)=>a+x.s,0);return`<div class="sbar">${ses.steps.map(x=>{const run=!WALKY.includes(x.k),m=x.s/60;return`<span class="${run?'r':''}" style="flex:${x.s}">${x.s/tot>0.035?dec(String(Math.round(m*10)/10)):''}</span>`}).join('')}</div>`}
-function sesText(p,w,d,ses){if(p.coach){let x=t('ct')[w]||'';if(d===2)x+=' '+(w===p.sem.length-1?t('lastNote'):t('restNote'));return x}
+function sesText(p,w,d,ses){if(p.coach){const ow=ses.ow??w;let x=t('ct')[ow]||'';if(ses.olast&&ses.ol)x+=' '+t('lastNote');else if(ses.ol&&(p.perWk||3)<=4)x+=' '+t('restNote');return x}
  return ses.steps.filter(x=>x.tp).length?ses.nom()+'. '+t('target',fmtT(ses.steps.find(x=>x.tp).tp[0]),fmtT(ses.steps.find(x=>x.tp).tp[1])):ses.nom()+'.'}
 function renderPlans(){const ps=allPlans();if(!prog.sel||(prog.sel!=='__new'&&!ps.find(p=>p.id===prog.sel)))prog.sel=ps[0].id;const p=ps.find(x=>x.id===prog.sel)||ps[0];
  const chips=`<div class="chips" id="planChips">${ps.map(x=>`<button data-plan="${x.id}" aria-pressed="${x.id===p.id}">${esc(x.title?x.title():t(x.id))}</button>`).join('')}<button data-plan="__new" aria-pressed="false">+ ${t('pcT')}</button></div>`;
  if(prog.sel==='__new'){$('#planList').innerHTML=chips+planForm();return}
+ const cn=p.id==='pc'&&prog.custom?(prog.custom.n||3):nDays(),dsel=`<div class="daysel"><span>${t('daysQ')}</span><div class="seg">${[3,4,5].map(n=>`<button data-days="${n}" aria-pressed="${n===cn}">${n}</button>`).join('')}</div><p class="small mute">${t('daysTip')}</p></div>`;
  const done=(prog[p.id]||[]).length,tt=total(p);let nx=null;p.sem.some((wk,wi)=>wk.some((x,si)=>{if(!isDone(p.id,wi,si)){nx=[wi,si];return true}return false}));
  const fd=x=>x.toLocaleDateString(loc(),{weekday:'long',day:'numeric',month:'short'});
- $('#planList').innerHTML=chips+`<div class="card plan"><h3>${esc(p.title?p.title():t(p.id))}</h3><p class="mute small" style="margin:6px 0 10px">${p.desc?p.desc():t(p.id+'d')}</p>
+ $('#planList').innerHTML=chips+dsel+`<div class="card plan"><h3>${esc(p.title?p.title():t(p.id))}</h3><p class="mute small" style="margin:6px 0 10px">${p.desc?p.desc():t(p.id+'d')} ${p.id!=='pc'?t('perWk',nDays(),p.sem.length):''}</p>
  <div class="bar"><i style="width:${done/tt*100}%"></i></div><div class="small mute" style="margin-top:4px">${t('sesCount',done,tt)}</div>
  <label for="pStart">${t('startDate')}</label><input id="pStart" type="date" value="${dayKey(planStart(p))}" style="max-width:220px"></div>
  ${p.sem.map((wk,wi)=>`<h2 class="wkH">${t('week',wi+1)}</h2>`+wk.map((x,si)=>{const dn=isDone(p.id,wi,si),open=nx&&nx[0]===wi&&nx[1]===si,tot=x.steps.reduce((a,y)=>a+y.s,0);
@@ -850,7 +883,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-goal]');if
 function renderToday(){renderGoals();const p=todayPlan(),list=[];p.sem.forEach((wk,wi)=>wk.forEach((x,si)=>list.push([wi,si,x])));
  if(!tdSel||tdSel.p!==p.id||!list.find(l=>l[0]===tdSel.w&&l[1]===tdSel.s)){const n=list.find(l=>!isDone(p.id,l[0],l[1]))||list[list.length-1];tdSel={p:p.id,w:n[0],s:n[1]}}
  const cur=list.find(l=>l[0]===tdSel.w&&l[1]===tdSel.s),ses=cur[2],sec=ses.steps.reduce((a,x)=>a+x.s,0),min=Math.round(sec/60);
- $('#tdWk').textContent=t('wd',cur[0]+1,cur[1]+1);$('#tdDur').textContent=min;$('#tdTxt').textContent=sesText(p,cur[0],cur[1],ses);$('#tdSeg').innerHTML=segBar(ses);
+ $('#tdWk').textContent=t('wd',cur[0]+1,cur[1]+1);$('#tdDur').textContent=min;$('#tdTxt').textContent=sesText(p,cur[0],cur[1],ses);$('#tdSeg').innerHTML=homeBar(ses);$('#tdLeg').innerHTML=sesSum(ses);
  const okd=isDone(p.id,cur[0],cur[1]),okr=okd?sesRuns(p.id,cur[0],cur[1])[0]:null,okp=okd?sesPct(p.id,cur[0],cur[1]):null,ob=$('#tdOk'),bd=$('#tdBadge');
  bd.hidden=ob.hidden=!okd;if(okd){bd.textContent=okTxt(okp);bd.className='tdBadge '+okCls(okp)}
  ob.hidden=!okr;if(okr)ob.innerHTML=`<div class="okd">${t('okOn',dateFr(okr.date))}</div><div class="oks"><div><small>${t('tTime')}</small><b class="num">${fmtT(okr.dur)}</b></div><div><small>${t('tDist')}</small><b class="num">${km(okr.dist)} km</b></div><div><small>${t('tCal')}</small><b class="num">${kcalOf(okr)}</b></div></div>`;
@@ -863,7 +896,7 @@ $('#tdPic').addEventListener('click',()=>{if(LS.get('hero',null)){try{localStora
 $('#tdFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1080/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);LS.set('hero',c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(u);showHero()};im.src=u;e.target.value=''});
 $('#tdTabs').addEventListener('click',e=>{const b=e.target.closest('[data-td]');if(!b)return;const[w,s]=b.dataset.td.split('|').map(Number);tdSel={p:todayPlan().id,w,s};renderToday()});
 $('#tdGo').addEventListener('click',()=>{const p=todayPlan(),ses=p.sem[tdSel.w][tdSel.s];startRun({mode:'plan',label:ses.nom,steps:ses.steps,plan:{id:p.id,w:tdSel.w,s:tdSel.s}})});
-document.addEventListener('click',e=>{const c=e.target.closest('[data-plan]');if(c){prog.sel=c.dataset.plan;saveAll();renderPlans.scroll=true;renderPlans();if(prog.sel!=='__new')renderToday();return}
+document.addEventListener('click',e=>{const dz=e.target.closest('[data-days]');if(dz){setDays(+dz.dataset.days);return}const c=e.target.closest('[data-plan]');if(c){prog.sel=c.dataset.plan;saveAll();renderPlans.scroll=true;renderPlans();if(prog.sel!=='__new')renderToday();return}
  const d=e.target.closest('.day:not(.open) .dh');if(d){const el=d.parentNode;document.querySelectorAll('.day.open').forEach(x=>x.classList.remove('open'));el.classList.add('peek')}});
 document.addEventListener('change',e=>{if(e.target.id==='pStart'){const p=allPlans().find(x=>x.id===prog.sel);const [y,m,d]=e.target.value.split('-').map(Number);if(p&&y){prog.start=prog.start||{};prog.start[p.id]=new Date(y,m-1,d,12).getTime();saveAll();renderPlans()}}});
 $('#planList').addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;const [id,w,s]=b.dataset.start.split('|');const ses=allPlans().find(x=>x.id===id).sem[+w][+s];
