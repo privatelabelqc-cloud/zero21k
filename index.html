@@ -60,7 +60,7 @@ label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
 .goal b{font:700 30px/1 'Barlow Condensed',sans-serif;white-space:nowrap}.goal span{font-size:13px;color:var(--mute);font-weight:500}
 .goal .pb{width:100%;height:5px;border-radius:3px;background:var(--line);margin-top:auto}.goal .pb i{display:block;height:100%;border-radius:3px;background:var(--acc)}
 .goal[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}.goal[aria-pressed=true] b{color:var(--acc)}
-.goalMore{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}.goalMore button{min-height:36px;border:0;background:none;padding:0;color:var(--acc);font-weight:600;text-decoration:underline}
+.goalMore{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}.goalMore button.on{text-decoration-thickness:3px}.goalMore button{min-height:36px;border:0;background:none;padding:0;color:var(--acc);font-weight:600;text-decoration:underline}
 .freebox{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 16px}
 .freebox summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;cursor:pointer}.freebox summary::-webkit-details-marker{display:none}
 .freebox summary b{display:block;font:700 22px 'Barlow Condensed',sans-serif}.freebox .chev{font-size:28px;color:var(--mute);transition:transform .2s}.freebox[open] .chev{transform:rotate(90deg)}
@@ -891,7 +891,7 @@ let tdSel=null;
 function todayPlan(){const ps=allPlans();return ps.find(p=>p.id===prog.sel)||ps[0]}
 function renderGoals(){const ps=allPlans(),cur=todayPlan().id,G=[['p5','g5'],['p10','g10'],['p21','g21']];
  $('#goals').innerHTML=G.map(([id,k])=>{const p=ps.find(x=>x.id===id),d=(prog[id]||[]).length,tt=total(p);return`<button class="goal" data-goal="${id}" aria-pressed="${cur===id}"><b>${t(k)}</b><span>${t('gw',p.sem.length)}</span><span>${d}/${tt}</span><div class="pb"><i style="width:${d/tt*100}%"></i></div></button>`}).join('');
- $('#goalMore').innerHTML=(ps.find(x=>x.id==='pc')?`<button data-goal="pc">${t('myPlan')}${cur==='pc'?' ✓':''}</button>`:'')+`<button data-gonew="1">+ ${t('pcT')}</button><button data-goall="1">${t('seeAllPlan')}</button>`}
+ $('#goalMore').innerHTML=(ps.find(x=>x.id==='pc')?`<button data-goal="pc"${cur==='pc'?' class="on"':''}>${t('pcT')}</button>`:`<button data-gonew="1">+ ${t('pcT')}</button>`)+`<button data-goall="1">${t('seeAllPlan')}</button>`}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-goal]');if(g){prog.sel=g.dataset.goal;saveAll();tdSel=null;renderToday();renderPlans.scroll=true;renderPlans();return}
  const n=e.target.closest('[data-gonew]'),a=e.target.closest('[data-goall]');if(n||a){if(n)prog.sel='__new';saveAll();renderPlans.scroll=true;renderPlans();document.querySelector('#tabs [data-v=plans]').click()}});
 function renderToday(){renderGoals();const p=todayPlan(),list=[];p.sem.forEach((wk,wi)=>wk.forEach((x,si)=>list.push([wi,si,x])));
